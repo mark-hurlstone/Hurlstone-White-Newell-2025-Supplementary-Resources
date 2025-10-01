@@ -1,0 +1,1 @@
+This repository contains the data, analysis scripts, and experimental software for: Hurlstone, M. J., White, B., & Newell, B. R. (2025). Sensitivity of collective action to early warning signals of shifting climate tipping points. 

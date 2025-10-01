@@ -1,0 +1,72 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content">
+  <h2 class="section-title">Group Formation Notice</h2>
+  <br>
+
+  <p>
+    On the next screen, the software will attempt to group you with other players who are ready to begin.
+  </p>
+
+  <p>
+    You’ll see a <strong>green</strong> or <strong>yellow</strong> indicator light:
+  </p>
+
+  <ul>
+    <li>🟢 <strong>Green Light</strong>: You're connected and your game tab is active. Great! You're eligible for grouping.</li>
+    <li>🟡 <strong>Yellow Light</strong>: Your browser tab is <em>inactive</em> or you’ve switched away. Please return to the 
+    game tab so your light turns green again.</li>
+  </ul>
+
+  <p>To stay eligible for grouping:</p>
+
+  <ul>
+    <li>✅ Keep this browser tab <strong>open and active</strong></li>
+    <li>🚫 Avoid switching tabs or minimizing the window</li>
+    <li>🚫 Do not refresh the page</li>
+  </ul>
+
+  <p>
+    Once enough players are connected and showing green lights, the game will begin automatically.
+  </p>
+
+  <p><em>Please be patient while the system matches you with others.</em></p>
+
+  <br>
+  {{ next_button }}
+</div>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  .page-content ul {
+    padding-left: 1.5em;
+  }
+
+  .page-content li {
+    margin-bottom: 10px;
+  }
+</style>
+
+{{ endblock }}

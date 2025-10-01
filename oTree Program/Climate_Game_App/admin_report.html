@@ -1,0 +1,97 @@
+<h2>Participant Summary</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Participant Code</th>
+      <th>Prolific ID</th>
+      <th>Consent Given</th>
+      <th>Early Exit?</th>
+      <th>Partial Bonus</th>
+      <th>Payoff (£)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in subsession.session.get_participants %}
+      <tr>
+        <td>{{ p.code }}</td>
+        <td>
+          {% if 'prolific_id' in p.vars %}
+            {{ p.vars.prolific_id }}
+          {% else %}
+            N/A
+          {% endif %}
+        </td>
+        <td>
+          {% if 'consent_given' in p.vars %}
+            {{ p.vars.consent_given }}
+          {% else %}
+            N/A
+          {% endif %}
+        </td>
+        <td>
+          {% if 'was_timed_out' in p.vars and p.vars.was_timed_out %}
+            Yes
+          {% else %}
+            No
+          {% endif %}
+        </td>
+        <td>
+          {% if 'partial_bonus_issued' in p.vars and p.vars.partial_bonus_issued %}
+            Yes
+          {% else %}
+            No
+          {% endif %}
+        </td>
+        <td>{{ p.payoff }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Early Exit Participants</h2>
+{% if 'early_exits' in subsession.session.vars %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Participant Code</th>
+        <th>Prolific ID</th>
+        <th>Partial Bonus (£)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in subsession.session.vars.early_exits %}
+        <tr>
+          <td>{{ p.code }}</td>
+          <td>{{ p.prolific_id }}</td>
+          <td>{{ p.bonus }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No early exits recorded for this session.</p>
+{% endif %}
+
+<h2>Treatment Assignment Summary</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Treatment</th>
+      <th>Groups Assigned</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for treatment, count in treatment_counts %}
+      <tr>
+        <td>{{ treatment }}</td>
+        <td>{{ count }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><strong>Total real groups assigned:</strong> {{ total_real_groups }}</p>
+
+{% if unused_treatments %}
+  <p><strong>Unused treatments remaining in queue:</strong> {{ unused_treatments }}</p>
+{% endif %}

@@ -1,0 +1,122 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content">
+  <h2 class="section-title">Pre-Game Checks</h2>
+  <br>
+  <p>
+    Thank you for agreeing to take part!
+  </p>
+  <p>
+    By participating in this study, you’ll be making a meaningful contribution to our understanding of how people make 
+    decisions in situations where cooperation is needed to prevent serious collective harm.
+  </p>
+  <p>
+    <strong>Before continuing, please confirm the following by ticking each checkbox.</strong>
+  </p>
+</div>
+
+<form method="post">
+  <div style="display: flex; flex-direction: column; gap: 20px; max-width: 1000px; margin: auto; font-size: 16px;">
+
+    <label>
+      <input type="checkbox" name="ready_q1" required>
+      I am available for the full 30 minutes.
+    </label>
+
+    <label>
+      <input type="checkbox" name="ready_q2" required>
+      I am in a quiet and interruption-free environment.
+    </label>
+
+    <label>
+      <input type="checkbox" name="ready_q3" required>
+      I am not using a phone or tablet.
+    </label>
+
+    <label>
+      <input type="checkbox" name="ready_q4" required>
+      I have a stable internet connection.
+    </label>
+
+    <label>
+      <input type="checkbox" name="ready_q5" required>
+      I am inclined to see the task through to the end.
+    </label>
+
+  </div>
+</form>
+
+<br>
+
+<div class="page-content">
+  <p><strong>Task demands:</strong> This experiment requires focus and effort. Please complete it without switching windows, 
+  answering messages, or browsing the internet.</p>
+  <p><strong>Technical considerations:</strong> To minimise lag and distractions, please close any unnecessary tabs or 
+  applications. If your browser times out at any point, simply refresh the page to resume the experiment.</p>
+  <p><strong>Data quality:</strong> Your honest and attentive participation helps ensure high-quality research. We’re grateful   for your time and effort.</p>
+</div>
+
+<br>
+{{ next_button }}
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid red;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    margin-top: 2px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+input[type="checkbox"]:checked::after {
+  content: "✔";
+  position: absolute;
+  top: -2px;
+  left: 3px;
+  font-size: 17px;
+  color: blue;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+
+  label {
+    font-size: 17px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+</style>
+
+{{ endblock }}

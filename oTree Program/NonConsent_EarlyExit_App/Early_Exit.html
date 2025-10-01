@@ -1,0 +1,60 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content" style="text-align: center;">
+  <h2 class="section-title">Thank You for Your Time</h2>
+  <br>
+
+  <p>
+    Unfortunately, we weren’t able to form a complete group for this session of the study.
+    This can happen when not enough participants are available at the same time.
+  </p>
+
+  <p>
+    You’ll still receive a <strong>partial payment of £2.00</strong> as a bonus via Prolific within the next few days.
+  </p>
+
+  <p>
+    You will now be redirected to Prolific to confirm your return.
+    If you are not redirected automatically, please click the link below:
+  </p>
+
+  <p><a href="https://app.prolific.com/submissions/complete?cc=C13U1BQ2">Click here to return to Prolific</a></p>
+</div>
+
+<script>
+  setTimeout(function() {
+    window.location.href = "https://app.prolific.com/submissions/complete?cc=C13U1BQ2";
+  }, 25000);
+</script>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 800px;
+    margin: 60px auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  .page-content a {
+    color: red;
+    text-decoration: underline;
+  }
+</style>
+
+{{ endblock }}

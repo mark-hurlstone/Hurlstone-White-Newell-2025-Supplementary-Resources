@@ -1,0 +1,47 @@
+{{ extends 'global/Page.html' }}
+
+{{ block title }}
+Reminder
+{{ endblock }}
+
+{{ block content }}
+
+<!-- Reminder box -->
+<div style="border: 2px solid #ffc107; padding: 15px; background-color: #fff3cd; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); 
+            margin-top: 20px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+  <h3 style="color: #856404; margin-top: 0;">🔔 Important: Proposal vs. Pledge</h3>
+  
+  <p>
+    In the next step, you will make two decisions: a <strong>proposal</strong> followed by a <strong>pledge</strong>.
+  </p>
+
+  <p>
+    <strong>Proposal (Group Total):</strong> This is how many tokens you think 
+    <u>all five players together</u> should invest across the 10 rounds.  
+    It is a <u>group total</u>, not your personal contribution.  
+    Keep in mind the threshold for your group when making this decision.  
+    <br><em>Valid range: 0 to 200 tokens</em>
+  </p>
+
+  <p>
+    <strong>Pledge (Your Total):</strong> This is how many tokens you 
+    <u>personally intend to invest</u> across the 10 rounds.  
+    This should reflect <u>your own planned contribution</u>, not the total for the group.  
+    <br><em>Valid range: 0 to 40 tokens</em>
+  </p>
+</div>
+
+<!-- Center and space the next button -->
+<div style="text-align: center; margin-top: 30px;">
+  {{ next_button }}
+</div>
+
+<!-- Hide timer -->
+<style>
+  .otree-timer {
+      display: none;
+  }
+</style>
+
+{{ endblock }}

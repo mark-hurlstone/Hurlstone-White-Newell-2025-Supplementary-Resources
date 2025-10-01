@@ -1,0 +1,26 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div style="max-width: 800px; margin: auto; line-height: 1.6;">
+    <h2 style="text-align: center; font-size: 24px; font-weight: bold;">Final Questions</h2>
+    <br>
+
+    <p style="font-size: 17px;">
+        Just a few final questions before we finish.
+    </p>
+
+    <br>
+    {{ formfields }}
+    {{ next_button }}
+</div>
+
+<!-- Hide Timer -->
+<style>   
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+{{ endblock }}

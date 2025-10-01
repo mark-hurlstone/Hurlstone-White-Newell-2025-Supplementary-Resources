@@ -1,0 +1,195 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Investment Feedback Stage{{ endblock }}
+
+{{ block content }}
+
+<p>
+    You are: <strong><FONT COLOR="#FF0000">{{ player.pseudonym }}</FONT></strong>
+</p>
+
+<p>Round: <strong>{{ player.round_number }}</strong> / 10</p>
+
+<!-- Threshold Reminder Box -->
+<div style="border: 2px solid white; padding: 0px; width: 80%; 
+            text-align: center; background-color: white; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0);
+            margin: auto; margin-bottom: 15px;">
+    <h3 style="color: #343a40; font-weight: bold;">Threshold Reminder</h3>
+    {% if group.treatment == "100" %}
+        <p style="font-size: 18px;">The threshold amount is <strong>100 tokens.</strong></p>
+    {% elif group.treatment == "50-150" %}
+        <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+    {% elif group.treatment == "150" %}
+        <p style="font-size: 18px;">The threshold amount is <strong>150 tokens.</strong></p>
+    {% elif group.treatment == "100-200" %}
+        <p style="font-size: 18px;">The threshold amount is between <strong>100 and 200 tokens.</strong></p>
+    {% elif group.treatment == "85-115" %}
+        {% if player.round_number <= 5 %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+        {% else %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>85 and 115 tokens.</strong></p>
+        {% endif %}
+    {% elif group.treatment == "95-105" %}
+        {% if player.round_number <= 5 %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+        {% else %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>95 and 105 tokens.</strong></p>
+        {% endif %}
+    {% elif group.treatment == "135-165" %}
+        {% if player.round_number <= 5 %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+        {% else %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>135 and 165 tokens.</strong></p>
+        {% endif %}
+    {% elif group.treatment == "145-155" %}
+        {% if player.round_number <= 5 %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+        {% else %}
+            <p style="font-size: 18px;">The threshold amount is between <strong>145 and 155 tokens.</strong></p>
+        {% endif %}
+    {% endif %}
+</div>
+
+<div style="display: flex; justify-content: center; gap: 20px;">
+    <!-- Proposals Box -->
+    <div style="border: 2px solid #dc3545; padding: 15px; width: 22%; 
+            text-align: center; background-color: #f8d7da; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex; flex-direction: column; justify-content: space-between; 
+            min-height: 250px;">
+        <h3 style="color: red; font-weight: bold;">Proposals</h3>
+        <h4 style="color: red;">Rounds 1-10</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Proposal</th>
+            </tr>
+            {% for pseudonym, proposal in pseudonyms_proposals_pledges %} 
+            <tr>
+                <td>{{ pseudonym }}</td>  
+                <td>{{ proposal }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Average:</strong> {{ avg }}
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Pledges Box -->
+    <div style="border: 2px solid #ff9800; padding: 15px; width: 22%; 
+        text-align: center; background-color: #ffe5b4; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: orange; font-weight: bold;">Pledges</h3>
+        <h4 style="color: orange;">Rounds 1-10</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Pledge</th>
+            </tr>
+            {% for pseudonym, proposal, pledge in pseudonyms_proposals_pledges %}
+            <tr>
+                <td>{{ pseudonym }}</td>  
+                <td>{{ pledge }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Total:</strong> {{ total_pledge }}
+                </td>
+            </tr>            
+        </table>
+    </div>
+    
+    <!-- Cumulative Investments Box -->
+    <div style="border: 2px solid #17a2b8; padding: 15px; width: 22%; 
+        text-align: center; background-color: #d1ecf1; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: black; font-weight: bold;">Investments</h3>
+        <h4 style="color: black;">Rounds 1-{{ player.round_number }}</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Total</th>
+            </tr>
+            {% for p in group.get_players() %}
+            <tr>
+                <td>{{ p.pseudonym }}</td>
+                <td>{{ p.cumulative_contribution }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong><u>Total:</u></strong> {{ group.total_cumulative_contribution }}
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Current Round Investments Box -->
+    <div style="border: 2px solid #28a745; padding: 15px; width: 22%; 
+        text-align: center; background-color: #d4edda; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: black; font-weight: bold;">Investments</h3>
+        <h4 style="color: black;">Round {{ player.round_number }}</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Amount</th>
+            </tr>
+            {% for p in group.get_players() %}
+            <tr>
+                <td>{{ p.pseudonym }}</td>
+                <td>{{ p.contribution }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Total Round {{ player.round_number }}:</strong> {{ group.total_contribution }}
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Help Section -->
+<div style="width: 80%; margin: auto; margin-top: 20px; text-align: center;">
+    <button type="button" onclick="toggleHelp(event)" 
+        style="background-color: #007bff; color: white; padding: 10px 15px; 
+               border: none; border-radius: 5px; cursor: pointer;">
+    Show/Hide Explanation
+    </button>
+    
+    <div id="helpText" style="display: none; background-color: #f8f9fa; 
+          padding: 15px; margin-top: 10px; 
+          border: 1px solid #ccc; border-radius: 5px; text-align: left;">
+        <p><strong><span style="color: red;">Proposals Rounds 1-10:</span></strong> This panel shows how much each player has proposed that the group as a whole should invest into preventing damage over the ten rounds.</p>
+        <p><strong><span style="color: orange;">Pledges Rounds 1-10:</span></strong> This panel shows how much each player has pledged to personally invest into preventing damage over the ten rounds.</p>
+        <p><strong><span style="color: #17a2b8;">Investments Rounds 1-{{ player.round_number }}:</span></strong> This panel shows the cumulative investments made by each player from the first to the current round.</p>
+        <p><strong><span style="color: #28a745;">Investments Round {{ player.round_number }}:</span></strong> This panel shows the individual player investments made in the current round.</p>
+    </div>
+</div>
+
+<!-- JavaScript for Toggling Help Text -->
+<script>
+    function toggleHelp(event) {
+        // Prevent the button from submitting the form
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        var helpDiv = document.getElementById("helpText");
+        helpDiv.style.display = (helpDiv.style.display === "none") ? "block" : "none";
+    }
+</script>
+
+{{ endblock }}

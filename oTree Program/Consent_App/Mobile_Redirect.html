@@ -1,0 +1,51 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content" style="text-align: center";>
+  <h2 class="section-title">📱 Mobile Device Detected</h2>
+  
+  <p>
+  <!--Our study is designed for completion on a <strong>desktop or laptop computer</strong> 💻. -->
+  Unfortunately, it looks like you're using a <span style="font-weight: bold;">mobile or 
+  tablet device</span>.
+  </p>
+
+  <p>You will be redirected to Prolific shortly to return your submission.</p>
+  <p>If you are not redirected automatically, please click the link below:</p>
+
+  <p><a href="https://app.prolific.com/submissions/complete?cc=CSL4CEY1">Click here to return to Prolific</a></p>
+  
+</div>
+
+<script>
+  setTimeout(function () {
+    window.location.href = "https://app.prolific.com/submissions/complete?cc=CSL4CEY1"; 
+  }, 25000);
+</script>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #222;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 15px;
+    line-height: 1.7;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .page-content p {
+    margin-bottom: 20px;
+  }
+</style>
+
+{{ endblock }} 

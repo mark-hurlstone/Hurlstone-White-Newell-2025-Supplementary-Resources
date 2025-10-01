@@ -1,0 +1,275 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<!-- Certainty-Low (100) Treatment Instructions -->
+<div class="page-content">
+  <h2 class="section-title">Experimental Instructions</h2>
+  
+  <p>
+  Welcome to our experiment!
+  </p>
+
+  <h3>1. General Information</h3>
+  <p>
+    In our experiment, you can earn money. How much you earn depends on the gameplay, or more precisely on the 
+    decisions you and your fellow players make. Regardless of the gameplay, you will receive <strong>£6</strong> for your participation. 
+    The experiment consists of two parts and takes around 30 minutes in total. In part 1, you will read these 
+    instructions and answer a few short questions to check your understanding. This usually takes about 10 minutes.
+    In part 2, after everyone has completed the first part, the game will begin. The game has 10 rounds and
+    takes around 20 minutes. Please read the following rules carefully to ensure you understand how the game works 
+    before it begins.
+  </p>
+
+  <h3>2. Game Rules</h3>
+  <p>
+    There are <strong>five players</strong> in the game, meaning you and four other players. Each player faces the same decision problem. 
+    In the beginning of the experiment, you receive a <strong>starting capital of 40 tokens</strong>, which is credited to your personal account. 
+    During the experiment, you can use the tokens in your account or let them be. In the end, your current account balance is 
+    paid to you at the rate of <strong>1 token = £0.50</strong>. Your decisions are anonymous. For the purpose of anonymity, you will be allocated a pseudonym 
+    which will be used for the whole duration of the game. The pseudonyms are chosen from the names of moons in the Solar 
+    System (<em>Ananke, Telesto, Despina, Japetus, or Kallisto</em>). Once the game begins, you will be able to see your 
+    pseudonym in the upper left corner of your display.
+  </p>
+
+  <p>
+    The experiment has exactly <strong>ten rounds</strong>. In each round, you can invest your tokens in order to try and prevent damage. 
+    The damage will have a considerable negative financial impact on all players. In each round, all five players are asked 
+    the following question at the same time:
+  </p>
+
+  <blockquote style="font-style: italic; font-size: 1.1em; text-align: left;">
+    “How many tokens do you want to invest in damage prevention?”
+  </blockquote>
+
+  <p>
+    You can answer with <strong>0, 2, or 4 tokens</strong>. After each player has made their decision, the five decisions are displayed 
+    at the same time. After that, all tokens invested by the players are assigned to a special account for damage prevention. 
+  </p>
+
+  <p>
+    At the end of the game (after exactly ten rounds), the computer calculates the total investments made by all players 
+    of the group. <strong>If the total investments are equal to or greater than a threshold amount, the damage is prevented and 
+    each player is paid the tokens remaining in their account,</strong> meaning the 40 starting tokens minus the tokens the 
+    player has invested in preventing damage over the course of the game. <strong>However, if the total investments are lower than 
+    the threshold amount, the damage occurs: All players lose 90% of the remaining tokens in their personal accounts</strong>. The 
+    threshold amount to be reached in order to prevent damage is <strong>100 tokens</strong>.
+  </p>
+
+  <p>At the end of the game, all players together must have invested at least 100 tokens to prevent the damage. If a single player 
+    has invested, say, a total of 10 tokens in damage prevention after ten rounds, they have a credit of 30 tokens in their 
+    personal account. If the group of players as a whole has invested 100 or more tokens in damage prevention, the damage will 
+    not occur and this player will receive £15 (30 tokens &times; £0.50). However, if the group has invested less than 100 tokens, 
+    the damage will occur and the player will lose 90% of their remaining tokens—receiving only £1.50 (10% of £15) from the game.
+  </p>
+
+  <p>
+    <strong><u>Please note the following feature of the game:</u></strong> Before the players decide how many tokens they want to 
+    invest into preventing damage, they make two non-binding announcements. First, each player makes a proposal for how 
+    many tokens the group as a whole should invest into preventing damage over the total of ten rounds. Second, each player makes 
+    a pledge for how many tokens they intend to invest in total over the ten rounds into preventing damage. Following this, 
+    the proposals and pledges made by all players (and an average and total value from all proposals and pledges, 
+    respectively) will be shown. After round 5, all players can make a new proposal for the total 
+    investments to be made by the group over the ten rounds, and a new pledge for how many tokens they intend to invest in 
+    total over the ten rounds.
+  </p>
+
+  <div style="border: 2px solid #ffc107; padding: 15px; background-color: #fff3cd; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); 
+            margin-top: 20px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+  <h3 style="color: #856404; margin-top: 0;">⏱️ Important Timing Information</h3>
+  <p>
+    On each decision page (proposal, pledge, or investment), the game can only proceed once all five players have submitted their decisions. 
+    You will have a maximum of <strong>60 seconds</strong> to make each decision. A countdown timer at the top-left of the screen will show how much time remains. 
+  </p>
+  <p>
+    If you do not respond in time, the computer will make a default decision for you. 
+    <strong>If you fail to submit three decisions in a row</strong> (equivalent to 4.5 minutes without responding), 
+    you will be removed from the game to allow the other players to continue without delay.
+  </p>
+</div>
+
+  <h3>3. An Example</h3>
+  <p>
+    Here, you can see an example of the decisions made by the five players in one round (round 3).
+  </p>
+
+  <p>
+    You are: <strong><span style="color: #FF0000;">Ananke</span></strong>
+  </p>
+
+  <p>Round: <strong>3</strong> / 10</p>
+</div>
+
+<div style="display: flex; justify-content: center; gap: 20px;">
+    <!-- Proposals Box -->
+    <div style="border: 2px solid #dc3545; padding: 15px; width: 22%; 
+            text-align: center; background-color: #f8d7da; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex; flex-direction: column; justify-content: space-between; 
+            min-height: 250px;">
+        <h3 style="color: red; font-weight: bold;">Proposals</h3>
+        <h4 style="color: red;">Rounds 1-10</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Proposal</th>
+            </tr>
+            <tr><td>Ananke</td><td>100</td></tr>
+            <tr><td>Telesto</td><td>60</td></tr>
+            <tr><td>Despina</td><td>100</td></tr>
+            <tr><td>Japetus</td><td>70</td></tr>
+            <tr><td>Kallisto</td><td>110</td></tr>
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Average:</strong> 88
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Pledges Box -->
+    <div style="border: 2px solid #ff9800; padding: 15px; width: 22%; 
+        text-align: center; background-color: #ffe5b4; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: orange; font-weight: bold;">Pledges</h3>
+        <h4 style="color: orange;">Rounds 1-10</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Pledge</th>
+            </tr>
+            <tr><td>Ananke</td><td>20</td></tr>
+            <tr><td>Telesto</td><td>10</td></tr>
+            <tr><td>Despina</td><td>16</td></tr>
+            <tr><td>Japetus</td><td>12</td></tr>
+            <tr><td>Kallisto</td><td>22</td></tr>
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Total:</strong> 80
+                </td>
+            </tr>            
+        </table>
+    </div>
+    
+    <!-- Cumulative Investments Box -->
+    <div style="border: 2px solid #17a2b8; padding: 15px; width: 22%; 
+        text-align: center; background-color: #d1ecf1; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: black; font-weight: bold;">Investments</h3>
+        <h4 style="color: black;">Rounds 1-3</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Total</th>
+            </tr>
+            <tr><td>Ananke</td><td>8</td></tr>
+            <tr><td>Telesto</td><td>4</td></tr>
+            <tr><td>Despina</td><td>6</td></tr>
+            <tr><td>Japetus</td><td>4</td></tr>
+            <tr><td>Kallisto</td><td>6</td></tr>
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong><u>Total:</u></strong> 28
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Current Round Investments Box -->
+    <div style="border: 2px solid #28a745; padding: 15px; width: 22%; 
+        text-align: center; background-color: #d4edda; 
+        border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex; flex-direction: column; justify-content: space-between; 
+        min-height: 250px;">
+        <h3 style="color: black; font-weight: bold;">Investments</h3>
+        <h4 style="color: black;">Round 3</h4>
+        <table width="100%" style="margin: auto; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Amount</th>
+            </tr>
+            <tr><td>Ananke</td><td>2</td></tr>
+            <tr><td>Telesto</td><td>0</td></tr>
+            <tr><td>Despina</td><td>4</td></tr>
+            <tr><td>Japetus</td><td>2</td></tr>
+            <tr><td>Kallisto</td><td>4</td></tr>
+            <tr>
+                <td colspan="2" style="padding-top: 10px;">
+                    <strong>Total Round 3:</strong> 12
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+    <br>
+
+<div class="page-content">
+  <p>
+    The first panel shows the proposals made by each player regarding how many tokens the group as a whole should invest into 
+    preventing damage over the ten rounds in total. For example, Kallisto suggests that the group should invest 110 tokens. The 
+    average of all proposals is 88 tokens. The second panel shows the pledges made by each player regarding how many tokens they will 
+    personally invest in the damage prevention account over the ten rounds in total. For example, over the ten rounds, 
+    Ananke has pledged to personally invest 20 tokens in total. The total of all pledges is 80 tokens. 
+  </p>
+
+  <p>
+    The third panel shows the cumulative investments made by each player from the first to the current round (rounds 1–3). 
+    Despina and Kallisto have invested 6 tokens each, while Telesto and Japetus each invested 4 tokens. Ananke has invested 8 tokens. In total, 
+    28 tokens were invested across the first three rounds. The fourth panel shows the investments made in the current round (round 3). 
+    The players Ananke and Japetus have invested 2 tokens each, the players Despina and Kallisto have invested 4 tokens each, and Telesto 
+    has not made any investments. In total, 12 tokens were invested in this round. In the game, you will see this information after each round.
+  </p>
+  
+  <h3>4. Control Questions</h3>
+  <p>
+    Please answer the following control questions.   
+  </p>
+</div>
+
+{{ formfields }}
+
+{{ next_button }}
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: left;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  .page-content h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+</style>
+
+<!-- Hide Timer -->
+<style>   
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+{{ endblock }}

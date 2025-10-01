@@ -1,0 +1,138 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Warning Stage{{ endblock }}
+
+{{ block content }}
+
+<br><br>
+<!-- Early Warning Animation Box -->
+<div id="warning-box" style="border: 4px solid #dc3545; padding: 20px; width: 60%; 
+        text-align: center; background-color: #fff3cd; 
+        border-radius: 12px; box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
+        margin: auto; font-size: 22px; font-weight: bold;
+        display: flex; flex-direction: column; justify-content: center;">
+    <h2 class="flashing-text" style="margin-bottom: 20px;">⚠️ Early Warning Signal ⚠️</h2>
+    <p>The information about the location of the threshold has changed.</p>
+    <p><strong>The threshold amount to be reached in order to prevent damage is now some amount between:</strong></p>
+    <p id="threshold-value" class="threshold-text"></p>
+    <p style="font-size: 18px; font-weight: normal;">
+        At the end of the game, the exact threshold amount will be drawn at random.
+    </p>
+    <p style="font-size: 18px; font-weight: normal;">
+        The draw is programmed so that each whole number amount between 
+        <span id="threshold-inline" style="color: #dc3545; font-weight: bold;"></span> 
+        has an equal probability of being selected.
+    </p>
+</div>
+
+<!-- Countdown Message -->
+<p id="countdown-text" style="text-align: center; font-size: 18px; font-weight: bold; margin-top: 20px;">
+    The Confirm button will appear in <span id="countdown-number" style="color: #dc3545;">30</span> seconds...
+</p>
+
+
+<!-- Confirm Button (Initially Hidden) -->
+<div id="confirm-button-container" style="display: none; text-align: center; margin-top: 20px;">
+    <button id="confirm-btn" class="btn btn-primary"
+        style="background-color: #28a745; color: white; padding: 12px 24px; border: none; 
+        border-radius: 6px; font-size: 18px; cursor: pointer;">
+        Confirm
+    </button>
+</div>
+
+<!-- Hidden Input to Track Confirm Click -->
+<input type="hidden" name="confirm_clicked" id="confirm_clicked" value="0">
+
+<!-- JavaScript Logic -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    let thresholdText = document.getElementById("threshold-value");
+    let thresholdInline = document.getElementById("threshold-inline");
+    let confirmButtonContainer = document.getElementById("confirm-button-container");
+    let countdownText = document.getElementById("countdown-text");
+    let countdownNumber = document.getElementById("countdown-number");
+
+    // Define threshold values based on treatment
+    let treatment = "{{ group.treatment }}";
+    let thresholds = {
+        "85-115": "85 and 115 tokens",
+        "95-105": "95 and 105 tokens",
+        "135-165": "135 and 165 tokens",
+        "145-155": "145 and 155 tokens"
+    };
+
+    // Display threshold in both places
+    let thresholdDisplay = thresholds[treatment] || "Unknown";
+    thresholdText.innerHTML = thresholdDisplay;
+    thresholdText.classList.add("fade-in");  // Ensures fade-in is triggered
+    thresholdInline.innerHTML = thresholdDisplay;
+
+    // Countdown logic
+    let secondsRemaining = 30;
+    function updateCountdown() {
+        if (secondsRemaining > 0) {
+            countdownNumber.textContent = secondsRemaining;
+            secondsRemaining -= 1;
+            setTimeout(updateCountdown, 1000);
+        } else {
+            countdownText.style.display = "none";
+            confirmButtonContainer.style.display = "block";
+            confirmButtonContainer.classList.add("visible");
+        }
+    }
+    updateCountdown();
+
+    // Submit form when confirm button is clicked
+    document.getElementById("confirm-btn").addEventListener("click", function() {
+        document.getElementById("confirm_clicked").value = "1";
+        document.forms[0].submit();
+    });
+});
+</script>
+
+<!-- Hide the timer -->
+<style>    
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+<!-- Styling -->
+<style>
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .flashing-text {
+        color: #dc3545;
+        animation: pulse 1s infinite alternate;
+    }
+
+    .threshold-text {
+        font-size: 28px;
+        font-weight: bold;
+        color: #dc3545;
+        opacity: 0;
+    }
+
+    .fade-in {
+        animation: fadeIn 5s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    /* Smooth fade-in for Confirm button */
+    #confirm-button-container {
+        opacity: 0;
+        transition: opacity 1s ease-in;
+    }
+
+    #confirm-button-container.visible {
+        opacity: 1;
+    }
+</style>
+
+{{ endblock }}

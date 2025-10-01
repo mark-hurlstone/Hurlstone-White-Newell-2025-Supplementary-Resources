@@ -1,0 +1,82 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Proposal Submission Stage{{ endblock }}
+
+{{ block content }}
+
+<p>
+    You are: <strong><FONT COLOR="#FF0000">{{ player.pseudonym }}</FONT></strong>
+</p>
+
+<!-- Threshold Reminder Box -->
+<div style="border: 2px solid white; padding: 0px; width: 80%; 
+            text-align: center; background-color: white; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0);
+            margin: auto; margin-bottom: 15px;">
+    <h3 style="color: #343a40; font-weight: bold;">Threshold Reminder</h3>
+    {% if group.treatment == "100" %}
+        <p style="font-size: 18px;">The threshold amount is <strong>100 tokens.</strong></p>
+    {% elif group.treatment == "150" %}
+        <p style="font-size: 18px;">The threshold amount is <strong>150 tokens.</strong></p>
+    {% elif group.treatment == "100-200" %}
+        <p style="font-size: 18px;">The threshold amount is between <strong>100 and 200 tokens.</strong></p>
+    {% elif group.treatment in ["50-150", "85-115", "95-105", "135-165", "145-155"] %}
+        <p style="font-size: 18px;">The threshold amount is between <strong>50 and 150 tokens.</strong></p>
+    {% endif %}
+</div>
+
+<!-- Proposal Submission Box -->
+<div style="border: 2px solid #dc3545; padding: 15px; width: 25%; margin: auto; text-align: center; background-color: #f8d7da; border-radius: 10px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);">
+    <h3 style="color: red; font-weight: bold;">Your Proposal</h3>
+    <h4 style="color: red;">Rounds 1-10</h4> <!-- Space added here margin-bottom: 15px;-->
+    <!-- Proposal Submission Form (Now Directly Inside the Main Box) -->
+    <form method="post" style="margin-top: 10px;">
+        {{ formfields }}
+        <button type="submit" class="btn btn-primary" 
+            style="background-color: #dc3545; color: white; padding: 12px 18px; border: none; 
+            border-radius: 6px; font-size: 16px; cursor: pointer;">
+            Submit Proposal
+        </button>
+    </form>
+</div>
+
+<!-- Help Section -->
+<div style="width: 80%; margin: auto; margin-top: 20px; text-align: center;">
+    <button type="button" onclick="toggleHelp(event)" 
+        style="background-color: #007bff; color: white; padding: 10px 15px; 
+               border: none; border-radius: 5px; cursor: pointer;">
+    Show/Hide Explanation
+    </button>
+
+    <div id="helpText" style="display: none; background-color: #f8f9fa; 
+                              padding: 15px; margin-top: 10px; 
+                              border: 1px solid #ccc; border-radius: 5px; text-align: left;">
+        <p><strong><span style="color: red;">Your Proposal Rounds 1-10:</span></strong> Please indicate how many tokens you think the group as a whole should invest over the ten rounds to prevent damage by entering a whole number amount between 0 and 200.</p>
+        <p>When you are ready, please click the "Submit Proposal" button.</p>
+    </div>
+</div>
+
+<!-- JavaScript for Toggling Help Text -->
+<script>
+    function toggleHelp(event) {
+        // Prevent the button from submitting the form
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        var helpDiv = document.getElementById("helpText");
+        helpDiv.style.display = (helpDiv.style.display === "none") ? "block" : "none";
+    }
+</script>
+
+<!-- Soft timeout
+<script>
+setTimeout(
+    function () {
+        alert("Time has run out. Please make your decision.");
+    },
+    60*1000 // 60 seconds
+);
+</script> -->
+
+{{ endblock }}

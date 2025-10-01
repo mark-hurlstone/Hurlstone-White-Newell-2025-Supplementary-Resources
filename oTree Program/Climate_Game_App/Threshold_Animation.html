@@ -1,0 +1,52 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Threshold Amount Calculator{{ endblock }}
+
+{{ block content }}
+
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh;">
+    <h2 style="text-align: center; font-size: 24px;">Calculating the threshold amount...</h2>
+    
+    <!-- Animated Circle -->
+    <div id="loading-circle" style="
+        width: 120px; 
+        height: 120px; 
+        border-radius: 50%; 
+        border: 10px solid lightgray; 
+        border-top: 10px solid #007bff;
+        animation: spin 5s linear forwards;
+        margin: 20px auto;
+    "></div>
+
+    <!-- Hidden result that appears after animation -->
+    <h2 id="threshold-amount" style="text-align: center; font-size: 28px; color: green; display: none;">
+        The threshold amount is <span style="font-weight: bold;">{{ group.threshold }} tokens</span>.
+    </h2>
+</div>
+
+<!-- Keyframe Animation + Hide Timer -->
+<style>
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+<!-- JavaScript to Show Threshold After Animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(() => {
+            document.getElementById("loading-circle").style.display = "none";
+            document.getElementById("threshold-amount").style.display = "block";
+        }, 5000);
+    
+        setTimeout(() => {
+            document.querySelector("form").submit();
+        }, 10000);
+    });
+    </script>
+    
+{{ endblock }}

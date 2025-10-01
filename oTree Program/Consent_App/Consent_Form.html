@@ -1,0 +1,164 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div style="position: relative;">
+  <!-- Logo in top right -->
+  <img src="https://i.postimg.cc/tCRj2JXY/temp-Imagei-Qfwaa.avif" 
+       alt="University Logo" 
+       style="position: absolute; top: 0; right: 0; width: 300px;">
+</div>
+
+<div class="page-content">
+  <br><br><br><br>
+  <h2 class="section-title">Consent Form</h2>
+  <br>
+  Project Title: <strong>Cooperating to Avoid Catastrophe</strong>
+  <br><br>
+  Name of Researcher: <strong>Mark Hurlstone</strong>
+  <br><br>
+  Email: <strong>m.hurlstone@lancaster.ac.uk</strong> 
+  <br><br>
+
+  <p>
+    <strong>To participate in this study, please review and agree to each of the following eight statements by ticking the 
+    corresponding checkboxes. Afterwards, you must indicate whether you explicitly consent to take part by selecting 
+    either “Yes” or “No.”</strong> By selecting “Yes” and ticking all of the required boxes, you confirm your consent to 
+    participate and your acceptance of the terms outlined in this consent form. If you do not wish to provide consent, 
+    select “No.” Once you have made your selection, click on the “Next Page” button.
+  </p>
+
+  <form method="post">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 1000px; margin: auto; font-size: 16px;">
+
+      <label>
+        <input type="checkbox" name="consent_q1">
+        I confirm that I have read and understand the information sheet for the above study. I have had the opportunity to 
+        consider the information and have been provided with contact information for the research team.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q2">
+        I understand that my participation is voluntary and that I am free to withdraw at any time by closing the browser, 
+        without giving any reason.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q3">
+        I understand that my data will be anonymised and treated confidentially, and it will not be possible to identify me 
+        from the responses I provide.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q4">
+        I understand that it will not be possible for me to withdraw any data I provide due to the anonymous nature of the 
+        research.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q5">
+        I understand that my anonymised data will be combined with those of other people and written up for publication in an 
+        academic journal, presented at academic conferences, and can be used for further research and teaching purposes.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q6">
+        I understand that data will be kept according to University guidelines for a minimum of 10 years after the end of the 
+        study.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q7">
+        I understand that an anonymised version of the dataset will be made public via open access repositories such as the 
+        Open Science Framework.
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent_q8">
+        I confirm that I am aged 18 years or older.
+      </label>
+
+      <div style="margin-top: 20px; display: flex; align-items: center; font-size: 17px;">
+        <p style="margin: 0;"><strong>I agree to take part in the above study.</strong></p>
+        <div style="margin-left: 15px;">
+          <label style="display: inline-flex; align-items: center; gap: 5px; margin-right: 20px;">
+            <input type="radio" name="consent_q9" value="1" required>
+            Yes
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 5px;">
+            <input type="radio" name="consent_q9" value="0" required>
+            No
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <br>
+  {{ next_button }}
+</div>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid red;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    margin-top: 2px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: "✔";
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    font-size: 17px;
+    color: blue;
+    font-weight: bold;
+  }
+
+  input[type="radio"] {
+    transform: scale(1.2);
+    cursor: pointer;
+    margin-top: 2px;
+  }
+
+  label {
+    font-size: 17px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+</style>
+
+{{ endblock }}

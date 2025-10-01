@@ -1,0 +1,58 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content" style="text-align: center;">
+  <h2 class="section-title">Get Ready to Play</h2>
+  <p>You have completed the instructions and the control questions — thank you!</p>
+
+  <p>When you click <strong>Next</strong>, you’ll be taken to a short waiting screen. 
+    Please be patient while the other players finish the instructions.</p>
+
+  <p>Once everyone is ready, the game will begin automatically.</p>
+
+  <div style="border: 2px solid #007bff; padding: 15px; background-color: #e7f1ff; 
+              border-radius: 10px; box-shadow: 1px 1px 8px rgba(0,0,0,0.1); margin-top: 20px;">
+    <p style="font-size: 16px;">
+      <strong>During the game, you may also encounter short waiting periods while we gather decisions from all players.</strong><br>
+      These are a normal part of the experiment. Just remain on the page until it advances.
+    </p>
+  </div>
+
+  <br>
+  <p><strong>You may now click “Next” to advance to the wait page.</strong></p>
+  <br>
+  {{ next_button }}
+</div>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 900px;
+    margin: 60px auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+</style>
+
+<!-- Hide Timer -->
+<style>   
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+{{ endblock }}

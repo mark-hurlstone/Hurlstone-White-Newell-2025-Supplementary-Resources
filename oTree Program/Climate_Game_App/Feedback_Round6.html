@@ -1,0 +1,183 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Proposal and Pledge Feedback Stage{{ endblock }}
+
+{{ block content }}
+
+<p>
+    You are: <strong><FONT COLOR="#FF0000">{{ player.pseudonym }}</FONT></strong>
+</p>
+
+<!-- Threshold Reminder Box -->
+<div style="border: 2px solid white; padding: 0px; width: 80%; 
+            text-align: center; background-color: white; 
+            border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0);
+            margin: auto; margin-bottom: 15px;">
+    <h3 style="color: #343a40; font-weight: bold;">Threshold Reminder</h3>
+    {% if group.treatment == "100" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is <span style="font-weight: bold;">100 tokens.</span></p>
+    {% elif group.treatment == "50-150" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">50 and 150 tokens.</span></p>
+    {% elif group.treatment == "150" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is <span style="font-weight: bold;">150 tokens.</span></p>
+    {% elif group.treatment == "100-200" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">100 and 200 tokens.</span></p>
+    {% elif group.treatment == "85-115" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">85 and 115 tokens.</span></p>
+    {% elif group.treatment == "95-105" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">95 and 105 tokens.</span></p>
+    {% elif group.treatment == "135-165" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">135 and 165 tokens.</span></p>
+    {% elif group.treatment == "145-155" %}
+        <p style="font-size: 18px; margin-bottom: 5px;">The threshold amount is between <span style="font-weight: bold;">145 and 155 tokens.</span></p>
+    {% endif %}     
+</div>
+
+<div style="display: flex; justify-content: center; gap: 20px;">
+    <!-- Proposals Box -->
+    <div style="border: 2px solid #dc3545; padding: 15px; width: 25%; 
+                text-align: center; background-color: #f8d7da; 
+                border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+                display: flex; flex-direction: column; justify-content: space-between; 
+                min-height: 250px;">
+        <h3 id="new-proposals-header" style="color: red; font-weight: bold;">Proposals</h3>
+        <h4 style="color: red; margin-bottom: 25px;">Rounds 1-10</h4>
+        <table style="width: 100%; flex-grow: 1; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Proposal</th>
+            </tr>
+            <tr>
+            {% for pseudonym, new_proposal, new_pledge, cumulative_contribution in pseudonyms_data %} 
+            <tr>
+                <td>{{ pseudonym }}</td>  
+                <td>{{ new_proposal }}</td>    
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px; padding-bottom: 25px;">
+                    <strong>Average:</strong> {{ avg_new_proposal }}
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Pledges Box -->
+    <div style="border: 2px solid #ff9800; padding: 15px; width: 25%; 
+                text-align: center; background-color: #ffe5b4; 
+                border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+                display: flex; flex-direction: column; justify-content: space-between; 
+                min-height: 250px;">
+        <h3 id="new-pledges-header" style="color: orange; font-weight: bold;">Pledges</h3>
+        <h4 style="color: orange; margin-bottom: 25px;">Rounds 1-10</h4>
+        <table style="width: 100%; flex-grow: 1; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Pledge</th>
+            </tr>
+            {% for pseudonym, new_proposal, new_pledge, cumulative_contribution in pseudonyms_data %}
+            <tr>
+                <td>{{ pseudonym }}</td>  
+                <td>{{ new_pledge }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px; padding-bottom: 25px;">
+                    <strong>Total:</strong> {{ total_new_pledge }}
+                </td>
+            </tr>            
+        </table>
+    </div>
+    
+    <!-- Cumulative Investments Box -->
+    <div style="border: 2px solid #17a2b8; padding: 15px; width: 25%; 
+                text-align: center; background-color: #d1ecf1; 
+                border-radius: 8px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+                display: flex; flex-direction: column; justify-content: space-between; 
+                min-height: 250px;">
+        <h3 style="color: black; font-weight: bold;">Investments</h3>
+        <h4 style="color: black; margin-bottom: 25px;">Rounds 1-5</h4>
+        <table style="width: 100%; flex-grow: 1; border-collapse: collapse;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Player</th>
+                <th>Total</th>
+            </tr>
+            {% for pseudonym, new_proposal, new_pledge, cumulative_contribution in pseudonyms_data %}
+            <tr>
+                <td>{{ pseudonym }}</td>
+                <td>{{ cumulative_contribution }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="2" style="padding-top: 10px; padding-bottom: 25px;">
+                    <strong><u>Total:</u></strong> {{ total_contribution }}
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Help Section (Placed Below the Proposal Submission Box) -->
+<div style="width: 80%; margin: auto; margin-top: 20px; text-align: center;">
+    <button type="button" onclick="toggleHelp(event)" 
+        style="background-color: #007bff; color: white; padding: 10px 15px; 
+               border: none; border-radius: 5px; cursor: pointer;">
+    Show/Hide Explanation
+    </button>
+    
+    <div id="helpText" style="display: none; background-color: #f8f9fa; 
+          padding: 15px; margin-top: 10px; 
+          border: 1px solid #ccc; border-radius: 5px; text-align: left; padding: 15px;">
+        <p><strong><span style="color: red;">Proposals Rounds 1-10:</span></strong> This panel shows the <u>new</u> player proposals submitted after round 5.</p>
+        <p><strong><span style="color: orange;">Pledges Rounds 1-10:</span></strong> This panel shows the <u>new</u> player pledges submitted after round 5.</p>
+        <p><strong><span style="color: #17a2b8;">Investments Rounds 1-5:</span></strong> This panel shows the cumulative player investments from rounds 1 to 5.</p>            
+    </div>
+</div>
+
+<!-- JavaScript for Toggling Help Text -->
+<script>
+    function toggleHelp(event) {
+        // Prevent the button from submitting the form
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        var helpDiv = document.getElementById("helpText");
+        helpDiv.style.display = (helpDiv.style.display === "none") ? "block" : "none";
+    }
+</script>
+
+<!-- JavaScript for Flashing Effect -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let proposalHeader = document.getElementById("new-proposals-header");
+        if (proposalHeader) {
+            proposalHeader.classList.add("flashing"); // Keep flashing indefinitely
+        }
+    });
+</script>
+
+<!-- JavaScript for Flashing Effect -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let pledgeHeader = document.getElementById("new-pledges-header");
+        if (pledgeHeader) {
+            pledgeHeader.classList.add("flashing"); // Keep flashing indefinitely
+        }
+    });
+</script>
+
+<!-- Flashing Effect CSS -->
+<style>
+    .flashing {
+        animation: flash 1s infinite alternate;
+    }
+
+    @keyframes flash {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+</style>
+
+{{ endblock }}

@@ -1,0 +1,51 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content">
+  <h2 class="section-title">🖥️ Device Check</h2>
+
+  <input type="hidden" name="is_mobile" id="is_mobile">
+
+  <p>
+    Our study is designed for completion on a <strong>desktop or laptop computer</strong> 💻.
+    Please click <strong>Next</strong> to continue.
+  </p>
+
+  {{ next_button }}
+</div>
+
+<script>
+    function isMobile() {
+        const toMatch = [/Android/i, /iPhone/i, /iPad/i, /Mobile/i];
+        return toMatch.some((item) => navigator.userAgent.match(item));
+    }
+
+    forminputs.is_mobile.value = isMobile() ? 1 : 0;
+</script>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #222;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 15px;
+    line-height: 1.7;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .page-content p {
+    margin-bottom: 20px;
+  }
+</style>
+
+{{ endblock }}

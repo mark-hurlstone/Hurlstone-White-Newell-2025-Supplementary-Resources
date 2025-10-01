@@ -1,0 +1,50 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content" style="text-align: center;">
+  <h2 class="section-title">Thank you for taking part!</h2>
+  <br>
+  <p>Your responses have been recorded.</p>
+  
+  <p>You will be redirected to Prolific in a moment to confirm your completion and receive payment.</p>
+  <p>If you are not redirected automatically, please click the link below:</p>
+  
+  <p><a href="{{ session.config.completionlink }}">Click here to return to Prolific</a></p> 
+</div>
+
+<script>
+  setTimeout(function() {
+    window.location.href = "{{ session.config.completionlink }}";
+  }, 5000); // Redirect after 5 seconds
+</script>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 800px;
+    margin: 60px auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  .page-content a {
+    color: red;
+    text-decoration: underline;
+  }
+</style>
+
+{{ endblock }}

@@ -1,0 +1,37 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}Results{{ endblock }}
+
+{{ block content }}
+
+<div style="border: 2px solid #007bff; padding: 20px; width: 50%; margin: auto; text-align: center; background-color: #cce5ff; border-radius: 10px; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);">
+    <h3 style="color: #004085; font-weight: bold;">Results</h3>
+
+    <p style="font-size: 18px;"><strong>Your group invested a total of <span style="color: #007bff;">{{ group.total_cumulative_contribution }}</span> tokens in damage prevention.</strong></p>
+    
+    <p style="font-size: 18px;">The threshold amount is <span style="color: #dc3545;">{{ group.threshold }}</span> tokens.</p>
+
+    {% if group.damage_prevented %}
+        <p style="font-size: 20px; font-weight: bold; color: green;">Therefore, the damage has been prevented.</p>
+    {% else %}
+        <p style="font-size: 20px; font-weight: bold; color: red;">Therefore, the damage has occurred.</p>
+    {% endif %}
+
+    <h4 style="color: black; margin-top: 20px;">Your Payoff:</h4>
+
+    <table width="100%" style="margin: auto; border-collapse: collapse; font-size: 18px;">
+        <tr>
+            <td style="text-align: right; padding: 5px;"><strong>Participation Fee:</strong></td>
+            <td style="text-align: left; padding: 5px;">{{ player.session.config.participation_fee }}</td>
+        </tr>
+        <tr>
+            <td style="text-align: right; padding: 5px;"><strong>Personal Account:</strong></td> 
+            <td style="text-align: left; padding: 5px;">{{ player.payoff }}</td>
+        </tr>
+        <tr>
+            <td style="text-align: right; padding: 5px; border-top: 2px solid black;"><strong><u>Total:</u></strong></td>
+            <td style="text-align: left; padding: 5px; border-top: 2px solid black;"><strong>{{ player.final_payoff }}</strong></td>
+        </tr>
+    </table>
+</div>
+
+{{ endblock }}

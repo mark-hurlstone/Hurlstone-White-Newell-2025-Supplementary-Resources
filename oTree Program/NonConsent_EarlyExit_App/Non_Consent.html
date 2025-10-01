@@ -1,0 +1,50 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div class="page-content" style="text-align: center;">
+  <h2 class="section-title">Thank you</h2>
+  <br>
+  <p>You have chosen not to participate in the study. Your decision is completely respected.</p>
+
+  <p>You will be redirected to Prolific in a few seconds to confirm your return.</p>
+  <p>If you are not redirected automatically, please click the link below:</p>
+  
+  <p><a href="https://app.prolific.com/submissions/complete?cc=CCVC88GB">Click here to return to Prolific</a></p>
+</div>
+
+<script>
+  setTimeout(function() {
+    window.location.href = "https://app.prolific.com/submissions/complete?cc=CCVC88GB";
+  }, 25000);
+</script>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 800px;
+    margin: 60px auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+
+  .page-content a {
+    color: red;
+    text-decoration: underline;
+  }
+</style>
+
+{{ endblock }}

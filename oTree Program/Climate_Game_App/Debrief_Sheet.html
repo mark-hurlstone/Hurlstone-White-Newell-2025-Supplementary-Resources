@@ -1,0 +1,102 @@
+{{ extends 'global/Page.html' }}
+{{ block title }}<!-- -->{{ endblock }}
+
+{{ block content }}
+
+<div style="position: relative;">
+  <!-- Logo in top right -->
+  <img src="https://i.postimg.cc/tCRj2JXY/temp-Imagei-Qfwaa.avif" 
+       alt="University Logo" 
+       style="position: absolute; top: 0; right: 0; width: 300px;">
+</div>
+
+<div class="page-content">
+  <strong>Dr. Mark Hurlstone</strong>
+  <br>
+  Senior Lecturer
+  <br>
+  Department of Psychology
+  <br>
+  Lancaster University
+  <br>
+  Lancaster
+  <br>
+  LA1 4YW
+  <br>
+  Email: m.hurlstone@lancaster.ac.uk
+  <br><br>
+
+  <h2 class="section-title">Debriefing Sheet</h2>
+  <br>
+  <strong>Project Title:</strong> Cooperating to Avoid Catastrophe
+  <br><br>
+
+  <p>
+    <u>Thank you for taking part in this study</u>. Your participation is greatly appreciated.
+  </p>
+
+  <p>
+    The purpose of this research is to investigate how uncertainty about climate thresholds affects 
+    cooperation to prevent catastrophic outcomes. Specifically, the study examines whether early-warning 
+    signals that provide information about the location of a dangerous threshold can influence group 
+    decision-making and coordination.
+  </p>
+
+  <p>
+    In the experiment, you played a cooperative game where you and other participants decided how much of your
+    operating fund to contribute toward avoiding a catastrophe. The key variable in this study was the level of
+    certainty/uncertainty surrounding the threshold at which catastrophe would occur. For some groups, the threshold
+    was known with certainty, whereas for others it was uncertain. Amongst the latter groups, some were provided with
+    an early-warning signal midway through the game that reduced uncertainty about the threshold, either by narrowing
+    the range of possible values or by shifting its expected value.
+  </p>
+
+  <p>
+    This research relates to real-world climate negotiations, where uncertainty about critical climate thresholds can 
+    impact international cooperation. A key example is the 2°C target in the Paris Agreement, which aims to prevent 
+    dangerous climate change. However, scientific uncertainty about the precise threshold for dangerous climate change 
+    has led to debate over whether this target should be lowered to 1.5°C. Understanding how uncertainty influences 
+    cooperation can help inform strategies for improving global efforts to prevent dangerous climate change.
+  </p>
+
+  <p>
+    <strong>We thank you once again for your participation in this study. If you have any questions about this research, you may
+    direct them to the chief investigator, Dr. Mark Hurlstone (<span style="color: blue;">m.hurlstone@lancaster.ac.uk</span>). If you have any complaints 
+    about this research, you may direct them to the Head of the Department of Psychology at Lancaster University, 
+    Professor Gert Westermann (<span style="color: blue;">g.westermann@lancaster.ac.uk</span>).</strong> 
+  </p>
+
+  <br>
+  {{ next_button }}
+</div>
+
+<style>
+  .page-content {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .page-content p {
+    margin-bottom: 1em;
+  }
+</style>
+
+<!-- Hide Timer -->
+<style>   
+    .otree-timer {
+        display: none;
+    }
+</style>
+
+{{ endblock }}
